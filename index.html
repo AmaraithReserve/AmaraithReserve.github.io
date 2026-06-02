@@ -4,21 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amaraith Reserve - Sint Maarten</title>
-    <!-- Use a Google Font with a serif and sans-serif for the correct feel -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:wght@300;400;600&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         /* General resets */
         body {
             margin: 0;
-            font-family: 'Open Sans', sans-serif;
-            background-color: #000;
-            color: #fff;
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
             box-sizing: border-box;
+            letter-spacing: 0.5px;
         }
 
         h1, h2, h3, .brand-name {
             font-family: 'Playfair Display', serif;
-            color: #CBA266; /* Muted Gold from Logo */
+            color: #d4af37; /* Premium Gold */
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 2.8em;
+            text-transform: uppercase;
         }
 
         a {
@@ -35,10 +47,13 @@
 
         /* Top Navigation */
         .header-nav {
-            background-color: #000;
-            padding: 15px 0;
+            background: linear-gradient(180deg, #0a0a0a 0%, rgba(10, 10, 10, 0.95) 100%);
+            padding: 20px 0;
             text-align: center;
-            border-bottom: 1px solid #222;
+            border-bottom: 2px solid #d4af37;
+            position: relative;
+            z-index: 100;
+            backdrop-filter: blur(10px);
         }
 
         .header-nav ul {
@@ -46,26 +61,47 @@
             padding: 0;
             margin: 0;
             display: inline-flex;
-            gap: 30px;
+            gap: 50px;
         }
 
         .header-nav li a {
-            color: #CBA266;
-            font-weight: 300;
-            font-size: 1.1em;
-            text-transform: capitalize;
+            color: #d4af37;
+            font-weight: 400;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .header-nav li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #d4af37;
+            transition: width 0.3s ease;
+        }
+
+        .header-nav li a:hover::after {
+            width: 100%;
         }
 
         .header-nav .try-options {
-            border: 1px solid #CBA266;
-            padding: 8px 15px;
-            color: #CBA266;
-            transition: all 0.3s ease;
+            border: 2px solid #d4af37;
+            padding: 10px 20px;
+            color: #d4af37;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            letter-spacing: 1.5px;
         }
 
         .header-nav .try-options:hover {
-            background-color: #CBA266;
-            color: #000;
+            background-color: #d4af37;
+            color: #0a0a0a;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
         }
 
         /* Hero / Video Section */
@@ -73,7 +109,7 @@
             position: relative;
             height: 80vh;
             overflow: hidden;
-            background: linear-gradient(135deg, #1a3a3a 0%, #0d5a5a 100%);
+            background: linear-gradient(135deg, #1a2f3f 0%, #0d1f2d 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -92,19 +128,25 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0, 0, 0, 0.3);
+            background: linear-gradient(
+                135deg,
+                rgba(0, 0, 0, 0.4) 0%,
+                rgba(212, 175, 55, 0.05) 100%
+            );
             z-index: 2;
         }
 
-        /* Hero Background SVG Pattern */
-        .hero-bg {
+        /* Decorative corner elements */
+        .hero-video::after {
+            content: "";
             position: absolute;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            opacity: 0.1;
+            width: 100px;
+            height: 100px;
+            border-top: 2px solid #d4af37;
+            border-left: 2px solid #d4af37;
+            z-index: 3;
         }
 
         /* Option Selector Overlay */
@@ -113,33 +155,37 @@
             top: 20px;
             right: 20px;
             width: 350px;
-            background-color: rgba(0, 0, 0, 0.95);
-            border: 1px solid #CBA266;
-            padding: 20px;
-            border-radius: 8px;
+            background-color: rgba(0, 0, 0, 0.98);
+            border: 2px solid #d4af37;
+            padding: 25px;
+            border-radius: 0;
             z-index: 10;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(10px);
         }
 
         .option-selector h3 {
-            margin: 0 0 15px;
-            color: #CBA266;
+            margin: 0 0 20px;
+            color: #d4af37;
             text-transform: uppercase;
-            font-size: 1.1em;
-            letter-spacing: 1px;
-            border-bottom: 1px solid #CBA266;
-            padding-bottom: 10px;
+            font-size: 1em;
+            letter-spacing: 2.5px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 15px;
         }
 
         .option-group {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .option-group label {
             display: block;
-            margin-bottom: 10px;
-            color: #CBA266;
-            text-transform: capitalize;
-            font-size: 0.9em;
+            margin-bottom: 12px;
+            color: #d4af37;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 1.5px;
+            font-weight: 600;
         }
 
         .option-buttons {
@@ -149,336 +195,412 @@
         }
 
         .option-button {
-            border: 1px solid #CBA266;
-            padding: 8px 12px;
-            color: #CBA266;
+            border: 2px solid #d4af37;
+            padding: 8px 14px;
+            color: #d4af37;
             background: none;
             cursor: pointer;
-            text-transform: capitalize;
-            font-size: 0.9em;
+            text-transform: uppercase;
+            font-size: 0.8em;
             transition: all 0.3s ease;
+            letter-spacing: 1px;
         }
 
         .option-button:hover {
-            background-color: rgba(203, 162, 102, 0.1);
+            background-color: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
         }
 
         .option-button.active {
-            background-color: #CBA266;
-            color: #000;
-            border-color: #CBA266;
+            background-color: #d4af37;
+            color: #0a0a0a;
+            border-color: #d4af37;
         }
 
         .group-size-icons {
             display: flex;
-            gap: 10px;
-            margin-top: 10px;
+            gap: 15px;
+            margin-top: 12px;
         }
 
         .group-size-icons svg {
-            color: #CBA266;
+            color: #d4af37;
             cursor: pointer;
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
+            width: 24px;
+            height: 24px;
         }
 
         .group-size-icons svg:hover {
-            transform: scale(1.1);
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4));
         }
 
         /* Central Logo Section */
         .central-logo {
-            padding: 80px 0;
+            padding: 100px 0;
             text-align: center;
-            background-color: #000;
+            background: linear-gradient(180deg, #0a0a0a 0%, #0f0f0f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .central-logo::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
         }
 
         .logo-details {
             margin: 0 auto;
             max-width: 600px;
             text-align: center;
+            position: relative;
+            z-index: 2;
         }
 
         .logo-image {
-            margin-bottom: 30px;
+            margin-bottom: 40px;
         }
 
         .logo-image img {
             max-width: 100%;
             height: auto;
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.2));
         }
 
         .logo-details h1 {
-            font-size: 3em;
-            margin: 10px 0;
-            letter-spacing: 1.5px;
+            font-size: 3.5em;
+            margin: 15px 0;
+            letter-spacing: 3px;
             text-transform: uppercase;
+            text-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
         }
 
         .logo-details h2 {
-            font-size: 1.2em;
-            color: #00778C;
-            margin-bottom: 30px;
-            letter-spacing: 2px;
+            font-size: 1.1em;
+            color: #4db8c4;
+            margin-bottom: 35px;
+            letter-spacing: 3px;
             text-transform: uppercase;
+            font-weight: 300;
         }
 
         .tagline {
-            color: #CBA266;
-            font-size: 1em;
-            margin-top: 20px;
-            letter-spacing: 1px;
+            color: #d4af37;
+            font-size: 1.1em;
+            margin-top: 30px;
+            letter-spacing: 1.5px;
+            font-style: italic;
         }
 
         /* Villa Cards Section */
         .villa-section {
-            background-color: #000;
-            padding: 50px 0;
+            background: linear-gradient(180deg, #0f0f0f 0%, #0a0a0a 100%);
+            padding: 80px 0;
+            position: relative;
         }
 
         .villa-section h2 {
             text-align: center;
-            font-size: 2.5em;
-            margin-bottom: 50px;
+            font-size: 3em;
+            margin-bottom: 60px;
             text-transform: uppercase;
+            text-shadow: 0 4px 20px rgba(212, 175, 55, 0.1);
         }
 
         .villa-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
             padding-bottom: 50px;
         }
 
         .villa-card {
-            background-color: #111;
-            border: 1px solid #222;
-            border-radius: 8px;
+            background-color: #0f0f0f;
+            border: 2px solid #2a2a2a;
+            border-radius: 0;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .villa-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.5s ease;
+            z-index: 2;
+        }
+
+        .villa-card:hover::before {
+            left: 100%;
         }
 
         .villa-card:hover {
-            transform: translateY(-10px);
-            border-color: #CBA266;
+            transform: translateY(-15px) scale(1.02);
+            border-color: #d4af37;
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.2);
         }
 
-        .villa-card-image {
+        .villa-card img {
             width: 100%;
-            height: 200px;
+            height: 250px;
             object-fit: cover;
-            background-color: #222;
+            background-color: #1a1a1a;
             display: block;
-            position: relative;
-            overflow: hidden;
+            transition: transform 0.5s ease;
         }
 
-        .villa-card-image svg {
-            width: 100%;
-            height: 100%;
+        .villa-card:hover img {
+            transform: scale(1.05);
         }
 
         .villa-info {
-            padding: 20px;
+            padding: 30px;
             text-align: center;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
+            background: linear-gradient(180deg, #0f0f0f 0%, #0a0a0a 100%);
         }
 
         .villa-info h3 {
-            font-size: 1.5em;
-            margin: 0 0 10px;
+            font-size: 1.8em;
+            margin: 0 0 15px;
+            letter-spacing: 1.5px;
         }
 
         .villa-info p {
-            color: #00778C;
-            margin: 0 0 20px;
+            color: #4db8c4;
+            margin: 0 0 25px;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.9em;
+            letter-spacing: 2px;
+            font-size: 0.85em;
+            font-weight: 400;
         }
 
         .villa-actions {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             justify-content: center;
             margin-top: auto;
         }
 
         .action-button {
-            border: 1px solid #CBA266;
-            color: #CBA266;
-            padding: 10px 15px;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            padding: 12px 18px;
             background: none;
             cursor: pointer;
-            text-transform: capitalize;
+            text-transform: uppercase;
             flex: 1;
-            font-size: 0.9em;
-            transition: all 0.3s ease;
+            font-size: 0.85em;
+            transition: all 0.4s ease;
+            letter-spacing: 1.5px;
+            font-weight: 600;
         }
 
         .action-button:hover {
-            background-color: rgba(203, 162, 102, 0.1);
+            background-color: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
         }
 
         .action-button.primary {
-            background-color: #CBA266;
-            color: #000;
+            background-color: #d4af37;
+            color: #0a0a0a;
         }
 
         .action-button.primary:hover {
-            background-color: #d4b374;
+            background-color: #e5c158;
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.3);
         }
 
         /* Bottom Footer / Map Section */
         .footer-map-section {
-            background-color: #111;
-            padding: 50px 0;
-            border-top: 1px solid #222;
+            background: linear-gradient(180deg, #0f0f0f 0%, #0a0a0a 100%);
+            padding: 60px 0;
+            border-top: 2px solid #d4af37;
+            position: relative;
         }
 
         .footer-grid {
             display: grid;
             grid-template-columns: 1fr 1.5fr 1fr;
-            gap: 40px;
+            gap: 50px;
         }
 
         /* Brand Column */
         .footer-brand {
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .footer-brand .logo-small img {
-            max-width: 80px;
-            margin-bottom: 15px;
+            max-width: 100px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.15));
         }
 
         .footer-brand h1 {
-            font-size: 2em;
-            margin: 10px 0;
+            font-size: 2.2em;
+            margin: 15px 0;
             text-transform: uppercase;
+            letter-spacing: 2.5px;
         }
 
         .footer-brand h2 {
-            font-size: 1em;
-            color: #00778C;
-            margin-bottom: 20px;
+            font-size: 0.95em;
+            color: #4db8c4;
+            margin-bottom: 25px;
             text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
         }
 
         .footer-brand p {
-            font-size: 1.2em;
-            color: #fff;
-            margin: 0 0 10px;
+            font-size: 1em;
+            color: #d4af37;
+            margin: 0 0 12px;
+            letter-spacing: 0.5px;
         }
 
         .footer-brand a {
-            color: #CBA266;
-            transition: color 0.3s ease;
+            color: #d4af37;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 1px;
         }
 
         .footer-brand a:hover {
-            color: #d4b374;
+            color: #e5c158;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
         }
 
         /* Map Column */
         .map-section {
             position: relative;
-            background: linear-gradient(135deg, #eee 0%, #ddd 100%);
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
             color: #333;
             display: flex;
             justify-content: center;
             align-items: center;
             text-align: center;
-            border-radius: 8px;
+            border-radius: 0;
             overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
         }
 
         .map-overlay {
             position: absolute;
-            background-color: rgba(255, 255, 255, 0.9);
-            padding: 20px;
-            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 0;
             z-index: 5;
+            border: 2px solid #d4af37;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
         .map-overlay h3 {
-            color: #00778C;
+            color: #4db8c4;
             margin: 0;
+            font-size: 1.1em;
+            letter-spacing: 2px;
         }
 
         .map-controls {
             position: absolute;
-            bottom: 10px;
-            right: 10px;
+            bottom: 15px;
+            right: 15px;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 8px;
             z-index: 6;
         }
 
         .map-controls button {
-            border: 1px solid #333;
+            border: 2px solid #333;
             color: #333;
             background: #fff;
-            padding: 8px 12px;
+            padding: 10px 14px;
             cursor: pointer;
-            border-radius: 4px;
+            border-radius: 0;
             transition: all 0.3s ease;
+            font-weight: 600;
         }
 
         .map-controls button:hover {
-            background-color: #f0f0f0;
+            background-color: #d4af37;
+            border-color: #d4af37;
+            color: #0a0a0a;
         }
 
         /* Social Media Column */
         .social-media-feed {
             background-color: #fff;
             color: #333;
-            padding: 20px;
-            border-radius: 8px;
+            padding: 25px;
+            border-radius: 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
         }
 
         .feed-header {
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 15px;
         }
 
         .feed-header-text {
             flex-grow: 1;
-            margin-left: 10px;
+            margin-left: 15px;
         }
 
         .feed-header h4 {
             margin: 0;
-            color: #CBA266;
-            font-size: 1em;
+            color: #d4af37;
+            font-size: 1.05em;
+            letter-spacing: 1.5px;
+            font-weight: 600;
         }
 
         .feed-header p {
             margin: 0;
             font-size: 0.85em;
-            color: #888;
+            color: #999;
         }
 
         .feed-post p {
-            margin: 0 0 10px;
+            margin: 0 0 12px;
             color: #333;
-            line-height: 1.6;
+            line-height: 1.7;
+            font-size: 0.95em;
         }
 
         .feed-post a {
-            color: #00778C;
-            transition: color 0.3s ease;
+            color: #4db8c4;
+            transition: all 0.3s ease;
+            font-weight: 600;
         }
 
         .feed-post a:hover {
-            color: #005566;
+            color: #d4af37;
         }
 
         /* Responsive Design */
@@ -489,11 +611,11 @@
 
             .header-nav ul {
                 flex-direction: column;
-                gap: 15px;
+                gap: 20px;
             }
 
             .logo-details h1 {
-                font-size: 2em;
+                font-size: 2.2em;
             }
 
             .option-selector {
@@ -510,329 +632,163 @@
             .hero-video {
                 height: 50vh;
             }
+
+            h2 {
+                font-size: 1.8em;
+            }
         }
     </style>
 </head>
 <body>
 
     <!-- Header Navigation -->
-    <header class="header-nav">
-        <nav class="container">
-            <ul>
-                <li><a href="#the-reserve">The Reserve</a></li>
-                <li><a href="#villas">Villas</a></li>
-                <li><a href="#experiences">Experiences</a></li>
-                <li><a href="#events">Events</a></li>
-                <li><a href="#contact" class="try-options">Get in Touch</a></li>
-            </ul>
-        </nav>
-    </header>
+    <nav class="header-nav">
+        <ul>
+            <li><a href="#villas">Villas</a></li>
+            <li><a href="#amenities">Amenities</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact" class="try-options">Reserve Now</a></li>
+        </ul>
+    </nav>
 
-    <!-- Main Content Area -->
-    <main>
-        <!-- Hero Video Section with Overlay Selector -->
-        <section class="hero-video">
-            <svg class="hero-bg" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
-                <!-- Beach waves pattern -->
-                <defs>
-                    <pattern id="waves" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
-                        <path d="M0 50 Q 25 40, 50 50 T 100 50" stroke="#00778C" stroke-width="2" fill="none"/>
-                    </pattern>
-                </defs>
-                <rect width="1200" height="800" fill="url(#waves)"/>
-            </svg>
+    <!-- Hero / Video Section -->
+    <section class="hero-video" id="hero">
+        <!-- Option Selector Overlay -->
+        <div class="option-selector">
+            <h3>Customize Your Experience</h3>
             
-            <video autoplay loop muted style="display:none;">
-                <source src="path/to/your/luxury-villa-video.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            
-            <!-- Floating Option Selector -->
-            <aside class="option-selector">
-                <h3>Customize Your Experience</h3>
-                <div class="option-group">
-                    <label>Villa Style</label>
-                    <div class="option-buttons">
-                        <button class="option-button active">Beachfront</button>
-                        <button class="option-button">Hillside</button>
-                        <button class="option-button">Ultra-Private</button>
-                    </div>
-                </div>
-                <div class="option-group">
-                    <label>Experience Focus</label>
-                    <div class="option-buttons">
-                        <button class="option-button active">Family</button>
-                        <button class="option-button">Romantic</button>
-                        <button class="option-button">Adventure</button>
-                    </div>
-                </div>
-                <div class="option-group">
-                    <label>Group Size</label>
-                    <div class="group-size-icons">
-                        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" title="2-4 Guests"><path d="M16.5 13a1.5 1.5 0 011.5 1.5v6A1.5 1.5 0 0116.5 22h-9A1.5 1.5 0 016 20.5v-6A1.5 1.5 0 017.5 13h1v-1.5c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v1.5h1zM14 11.5c0-1.1-.9-2-2-2s-2 .9-2 2V13h4v-1.5zM12 2a4 4 0 110 8 4 4 0 010-8zm0 10c2.76 0 5 2.24 5 5v3c0 .55-.45 1-1 1h-8c-.55 0-1-.45-1-1v-3c0-2.76 2.24-5 5-5z"></path></svg>
-                        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" title="5-8 Guests"><path d="M12 2a4 4 0 110 8 4 4 0 010-8zm-1.12 11.02c.08-.01.17-.02.25-.02H12a5 5 0 014.28 2.4A1.9 1.9 0 0117.5 15c.83 0 1.5.67 1.5 1.5v3a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 015 19.5v-3C5 15.67 5.67 15 6.5 15h.62c.4 0 .78.11 1.11.3 1.12.63 2.1 1 3.1 1.02zM12 11.5c-.83 0-1.5-.67-1.5-1.5S11.17 8.5 12 8.5 13.5 9.17 13.5 10s-.67 1.5-1.5 1.5z"></path></svg>
-                    </div>
-                </div>
-            </aside>
-        </section>
-
-        <!-- Central Logo Section -->
-        <section class="central-logo" id="the-reserve">
-            <div class="logo-details">
-                <div class="logo-image">
-                    <svg width="200" height="200" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- AR Logo -->
-                        <defs>
-                            <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#E8D4A2;stop-opacity:1" />
-                                <stop offset="100%" style="stop-color:#CBA266;stop-opacity:1" />
-                            </linearGradient>
-                        </defs>
-                        <!-- Triangle A -->
-                        <path d="M150 80 L80 280 L220 280 Z" stroke="url(#goldGradient)" stroke-width="8" fill="none"/>
-                        <!-- Palm inside triangle -->
-                        <g transform="translate(150, 180)">
-                            <line x1="0" y1="0" x2="0" y2="30" stroke="url(#goldGradient)" stroke-width="3"/>
-                            <line x1="-12" y1="8" x2="-20" y2="0" stroke="url(#goldGradient)" stroke-width="2"/>
-                            <line x1="-8" y1="12" x2="-18" y2="18" stroke="url(#goldGradient)" stroke-width="2"/>
-                            <line x1="0" y1="15" x2="-15" y2="25" stroke="url(#goldGradient)" stroke-width="2"/>
-                            <line x1="12" y1="8" x2="20" y2="0" stroke="url(#goldGradient)" stroke-width="2"/>
-                            <line x1="8" y1="12" x2="18" y2="18" stroke="url(#goldGradient)" stroke-width="2"/>
-                            <line x1="0" y1="15" x2="15" y2="25" stroke="url(#goldGradient)" stroke-width="2"/>
-                        </g>
-                        <!-- R -->
-                        <path d="M280 80 Q340 80 340 130 Q340 160 310 170 L340 280 M280 80 L280 280" stroke="url(#goldGradient)" stroke-width="8" fill="none" stroke-linecap="round"/>
-                        <!-- Water waves -->
-                        <path d="M80 300 Q150 315 220 300 T360 300" stroke="#00778C" stroke-width="6" fill="none" stroke-linecap="round"/>
-                        <path d="M60 325 Q150 345 240 325 T380 325" stroke="#00778C" stroke-width="6" fill="none" stroke-linecap="round"/>
-                    </svg>
-                </div>
-                <h1 class="brand-name">AMARAITH</h1>
-                <h2>RESERVE</h2>
-                <h2 style="color: #00778C;">SINT MAARTEN</h2>
-                <p class="tagline">EXCLUSIVE VILLAS. TIMELESS EXPERIENCES. MAXIMUM BOOKINGS.</p>
-            </div>
-        </section>
-
-        <!-- Villa Grid Section -->
-        <section class="villa-section" id="villas">
-            <div class="container">
-                <h2>Our Villas</h2>
-                <div class="villa-grid">
-                    <!-- Villa Card 1 - Beachfront -->
-                    <article class="villa-card">
-                        <div class="villa-card-image">
-                            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Sky -->
-                                <rect width="400" height="180" fill="#87CEEB"/>
-                                <!-- Sun -->
-                                <circle cx="80" cy="50" r="40" fill="#FFD700"/>
-                                <!-- Beach -->
-                                <rect y="180" width="400" height="120" fill="#E8D4A2"/>
-                                <!-- Water -->
-                                <rect y="180" width="400" height="80" fill="#00A0C6"/>
-                                <!-- Waves -->
-                                <path d="M 0 180 Q 50 170 100 180 T 200 180 T 300 180 T 400 180" stroke="#0088AA" stroke-width="2" fill="none"/>
-                                <path d="M 0 195 Q 50 185 100 195 T 200 195 T 300 195 T 400 195" stroke="#0088AA" stroke-width="2" fill="none"/>
-                                <!-- Palm trees -->
-                                <line x1="50" y1="180" x2="50" y2="130" stroke="#8B4513" stroke-width="3"/>
-                                <ellipse cx="50" cy="115" rx="20" ry="25" fill="#228B22"/>
-                                <line x1="320" y1="180" x2="320" y2="120" stroke="#8B4513" stroke-width="3"/>
-                                <ellipse cx="320" cy="100" rx="20" ry="25" fill="#228B22"/>
-                                <!-- Villa silhouette -->
-                                <rect x="150" y="130" width="100" height="50" fill="#F5DEB3"/>
-                                <polygon points="150,130 200,90 250,130" fill="#CD853F"/>
-                            </svg>
-                        </div>
-                        <div class="villa-info">
-                            <h3>Villa Azur</h3>
-                            <p>Beachfront</p>
-                            <div class="villa-actions">
-                                <button class="action-button primary">View Gallery</button>
-                                <button class="action-button">Check Availability</button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Villa Card 2 - Hillside -->
-                    <article class="villa-card">
-                        <div class="villa-card-image">
-                            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Sky gradient background -->
-                                <rect width="400" height="300" fill="#1a4d6d"/>
-                                <!-- Mountains -->
-                                <polygon points="0,200 150,80 300,150 400,100 400,300 0,300" fill="#2d5a3d"/>
-                                <!-- Lighter mountain -->
-                                <polygon points="100,200 200,120 320,200 400,180 400,300 100,300" fill="#3a7d4a"/>
-                                <!-- Villa on hillside -->
-                                <rect x="130" y="130" width="80" height="60" fill="#D4A574"/>
-                                <polygon points="130,130 170,100 210,130" fill="#8B6F47"/>
-                                <rect x="145" y="150" width="15" height="20" fill="#4A90E2"/>
-                                <rect x="175" y="150" width="15" height="20" fill="#4A90E2"/>
-                                <!-- Vegetation -->
-                                <circle cx="220" cy="120" r="15" fill="#228B22"/>
-                                <circle cx="100" cy="140" r="12" fill="#228B22"/>
-                            </svg>
-                        </div>
-                        <div class="villa-info">
-                            <h3>Serenity Hill</h3>
-                            <p>Hillside</p>
-                            <div class="villa-actions">
-                                <button class="action-button primary">View Gallery</button>
-                                <button class="action-button">Check Availability</button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Villa Card 3 - Romantic -->
-                    <article class="villa-card">
-                        <div class="villa-card-image">
-                            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Sunset sky -->
-                                <rect width="400" height="300" fill="#FF6B35"/>
-                                <rect width="400" height="200" fill="#F7931E"/>
-                                <rect width="400" height="100" fill="#FFD6A5"/>
-                                <!-- Large sun -->
-                                <circle cx="200" cy="80" r="50" fill="#FFE66D"/>
-                                <!-- Ocean -->
-                                <rect y="200" width="400" height="100" fill="#004E89"/>
-                                <!-- Waves -->
-                                <path d="M 0 200 Q 50 190 100 200 T 200 200 T 300 200 T 400 200" stroke="#1E90FF" stroke-width="1" fill="none"/>
-                                <path d="M 0 220 Q 50 210 100 220 T 200 220 T 300 220 T 400 220" stroke="#1E90FF" stroke-width="1" fill="none"/>
-                                <!-- Villa -->
-                                <rect x="140" y="140" width="120" height="70" fill="#FFF8DC"/>
-                                <polygon points="140,140 200,100 260,140" fill="#D2691E"/>
-                                <rect x="160" y="160" width="20" height="25" fill="#000080"/>
-                                <rect x="200" y="160" width="20" height="25" fill="#000080"/>
-                                <circle cx="80" cy="120" r="8" fill="#FFB6C1"/>
-                                <circle cx="320" cy="140" r="8" fill="#FFB6C1"/>
-                            </svg>
-                        </div>
-                        <div class="villa-info">
-                            <h3>Pelican Point</h3>
-                            <p>Romantic</p>
-                            <div class="villa-actions">
-                                <button class="action-button primary">View Gallery</button>
-                                <button class="action-button">Check Availability</button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Villa Card 4 - Large Estate -->
-                    <article class="villa-card">
-                        <div class="villa-card-image">
-                            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Sky -->
-                                <rect width="400" height="300" fill="#87CEEB"/>
-                                <!-- Clouds -->
-                                <ellipse cx="100" cy="40" rx="40" ry="20" fill="#FFF"/>
-                                <ellipse cx="300" cy="60" rx="35" ry="18" fill="#FFF"/>
-                                <!-- Garden -->
-                                <rect y="180" width="400" height="120" fill="#90EE90"/>
-                                <!-- Paths -->
-                                <rect x="40" y="190" width="320" height="8" fill="#D3D3D3"/>
-                                <!-- Large Estate -->
-                                <rect x="100" y="100" width="200" height="100" fill="#DEB887"/>
-                                <polygon points="100,100 200,50 300,100" fill="#8B4513"/>
-                                <!-- Multiple windows -->
-                                <rect x="120" y="120" width="20" height="20" fill="#87CEEB"/>
-                                <rect x="160" y="120" width="20" height="20" fill="#87CEEB"/>
-                                <rect x="200" y="120" width="20" height="20" fill="#87CEEB"/>
-                                <rect x="240" y="120" width="20" height="20" fill="#87CEEB"/>
-                                <rect x="120" y="160" width="20" height="20" fill="#87CEEB"/>
-                                <rect x="160" y="160" width="20" height="20" fill="#87CEEB"/>
-                                <rect x="200" y="160" width="20" height="20" fill="#87CEEB"/>
-                                <rect x="240" y="160" width="20" height="20" fill="#87CEEB"/>
-                                <!-- Pool -->
-                                <ellipse cx="300" cy="200" rx="40" ry="30" fill="#00A0C6"/>
-                                <!-- Trees -->
-                                <circle cx="50" cy="160" r="20" fill="#228B22"/>
-                                <circle cx="350" cy="170" r="20" fill="#228B22"/>
-                            </svg>
-                        </div>
-                        <div class="villa-info">
-                            <h3>Oceanus Estate</h3>
-                            <p>Large Group</p>
-                            <div class="villa-actions">
-                                <button class="action-button primary">View Gallery</button>
-                                <button class="action-button">Check Availability</button>
-                            </div>
-                        </div>
-                    </article>
+            <div class="option-group">
+                <label>Duration</label>
+                <div class="option-buttons">
+                    <button class="option-button active">1 Week</button>
+                    <button class="option-button">2 Weeks</button>
+                    <button class="option-button">1 Month</button>
                 </div>
             </div>
-        </section>
 
-        <!-- Footer Map and Social Feed Section -->
-        <section class="footer-map-section" id="contact">
-            <div class="container footer-grid">
-                <!-- Column 1: Brand & Contact -->
+            <div class="option-group">
+                <label>Guest Count</label>
+                <div class="option-buttons">
+                    <button class="option-button active">2-4</button>
+                    <button class="option-button">5-8</button>
+                    <button class="option-button">8+</button>
+                </div>
+            </div>
+
+            <div class="option-group">
+                <label>Amenities</label>
+                <div class="group-size-icons">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H4V4h16v16zm-6-10v-2h-4v2h4zm0 6v-2h-4v2h4zm6-6v-2h-4v2h4zm0 6v-2h-4v2h4z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54L9 10.5c-.29-.37-.77-.37-1.06 0l-2.88 3.69c-.29.37-.02.88.35.88h12.25c.37 0 .64-.51.35-.88L14 6.5c-.29-.37-.77-.37-1.06 0z"/></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Central Logo Section -->
+    <section class="central-logo">
+        <div class="logo-details">
+            <div class="logo-image">
+                <img src="https://via.placeholder.com/200" alt="Amaraith Reserve Logo">
+            </div>
+            <h1>Amaraith Reserve</h1>
+            <h2>Sint Maarten</h2>
+            <p class="tagline">"Where Luxury Meets Paradise"</p>
+        </div>
+    </section>
+
+    <!-- Villa Cards Section -->
+    <section class="villa-section" id="villas">
+        <div class="container">
+            <h2>Exclusive Villas</h2>
+            
+            <div class="villa-grid">
+                <div class="villa-card">
+                    <img src="https://via.placeholder.com/400x250?text=Villa+Sunset" alt="Villa Sunset">
+                    <div class="villa-info">
+                        <h3>Villa Sunset</h3>
+                        <p>Oceanfront Luxury</p>
+                        <p style="color: #f5f5f5; font-size: 0.95em; line-height: 1.6;">Experience breathtaking sunsets from your private terrace overlooking pristine Caribbean waters.</p>
+                        <div class="villa-actions">
+                            <button class="action-button">Details</button>
+                            <button class="action-button primary">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="villa-card">
+                    <img src="https://via.placeholder.com/400x250?text=Villa+Serenity" alt="Villa Serenity">
+                    <div class="villa-info">
+                        <h3>Villa Serenity</h3>
+                        <p>Tropical Paradise</p>
+                        <p style="color: #f5f5f5; font-size: 0.95em; line-height: 1.6;">Nestled in lush gardens with infinity pools and world-class spa facilities.</p>
+                        <div class="villa-actions">
+                            <button class="action-button">Details</button>
+                            <button class="action-button primary">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="villa-card">
+                    <img src="https://via.placeholder.com/400x250?text=Villa+Prestige" alt="Villa Prestige">
+                    <div class="villa-info">
+                        <h3>Villa Prestige</h3>
+                        <p>Ultimate Indulgence</p>
+                        <p style="color: #f5f5f5; font-size: 0.95em; line-height: 1.6;">Our flagship villa featuring private beach access and personalized concierge service.</p>
+                        <div class="villa-actions">
+                            <button class="action-button">Details</button>
+                            <button class="action-button primary">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Map Section -->
+    <section class="footer-map-section">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
                 <div class="footer-brand">
                     <div class="logo-small">
-                        <svg width="80" height="80" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="goldGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#E8D4A2;stop-opacity:1" />
-                                    <stop offset="100%" style="stop-color:#CBA266;stop-opacity:1" />
-                                </linearGradient>
-                            </defs>
-                            <path d="M150 80 L80 280 L220 280 Z" stroke="url(#goldGradient2)" stroke-width="8" fill="none"/>
-                            <path d="M280 80 Q340 80 340 130 Q340 160 310 170 L340 280 M280 80 L280 280" stroke="url(#goldGradient2)" stroke-width="8" fill="none" stroke-linecap="round"/>
-                            <path d="M80 300 Q150 315 220 300 T360 300" stroke="#00778C" stroke-width="6" fill="none" stroke-linecap="round"/>
-                            <path d="M60 325 Q150 345 240 325 T380 325" stroke="#00778C" stroke-width="6" fill="none" stroke-linecap="round"/>
-                        </svg>
+                        <img src="https://via.placeholder.com/100" alt="Amaraith Reserve">
                     </div>
-                    <h1>AMARAITH</h1>
-                    <h2>RESERVE</h2>
-                    <h2 style="color: #00778C; font-size: 0.8em; margin-bottom: 10px;">SINT MAARTEN</h2>
-                    <p>+1 (721) 556-3930</p>
-                    <a href="mailto:amaraith.reserve@gmail.com">amaraith.reserve@gmail.com</a>
-                    <p style="font-size: 0.9em; margin-top: 10px;">www.amaraithreserve.com</p>
+                    <h1>Amaraith</h1>
+                    <h2>Reserve</h2>
+                    <p>📍 Sint Maarten</p>
+                    <a href="tel:+15999999999">+1 (599) 999-9999</a>
                 </div>
 
-                <!-- Column 2: Map -->
+                <!-- Map Column -->
                 <div class="map-section">
-                    <svg style="width:100%; height:100%; position:absolute; top:0; left:0;" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Water/Ocean -->
-                        <rect width="400" height="300" fill="#E0F2F7"/>
-                        <!-- Islands -->
-                        <ellipse cx="100" cy="100" rx="40" ry="35" fill="#90EE90"/>
-                        <ellipse cx="280" cy="150" rx="50" ry="45" fill="#228B22"/>
-                        <ellipse cx="350" cy="80" rx="30" ry="25" fill="#90EE90"/>
-                        <!-- Sint Maarten marker -->
-                        <circle cx="280" cy="150" r="8" fill="#FF6B6B"/>
-                        <!-- Grid lines (latitude/longitude) -->
-                        <line x1="0" y1="150" x2="400" y2="150" stroke="#CCC" stroke-width="1" opacity="0.5"/>
-                        <line x1="200" y1="0" x2="200" y2="300" stroke="#CCC" stroke-width="1" opacity="0.5"/>
-                    </svg>
                     <div class="map-overlay">
-                        <h3>Sint Maarten</h3>
-                        <p>Caribbean Paradise</p>
+                        <h3>Our Location</h3>
+                        <p>Discover Paradise</p>
                     </div>
                     <div class="map-controls">
-                        <button>Map</button>
-                        <button>Satellite</button>
+                        <button>+</button>
+                        <button>−</button>
                     </div>
                 </div>
 
-                <!-- Column 3: Social Media Feed -->
+                <!-- Social Media Column -->
                 <div class="social-media-feed">
                     <div class="feed-header">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="#CBA266"><path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z"/></svg>
                         <div class="feed-header-text">
-                            <h4>Amaraith Reserve</h4>
-                            <p>@AmaraithReserve</p>
+                            <h4>@AmarathReserve</h4>
+                            <p>Instagram Feed</p>
                         </div>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#3b5998"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
                     </div>
                     <div class="feed-post">
-                        <p>Experience luxury like never before in Sint Maarten's most exclusive villa collection. 🌴✨</p>
-                        <a href="#">#AmaraithReserve #SintMaarten #LuxuryTravel</a>
+                        <p>✨ Experience pure luxury at our exclusive reserve...</p>
+                        <p><a href="#">Visit Instagram →</a></p>
                     </div>
                 </div>
             </div>
-        </section>
-    </main>
+        </div>
+    </section>
 
 </body>
 </html>
