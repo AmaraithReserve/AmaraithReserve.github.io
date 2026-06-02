@@ -73,7 +73,7 @@
             position: relative;
             height: 80vh;
             overflow: hidden;
-            background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+            background: linear-gradient(135deg, #1a3a3a 0%, #0d5a5a 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -94,6 +94,17 @@
             bottom: 0;
             background: rgba(0, 0, 0, 0.3);
             z-index: 2;
+        }
+
+        /* Hero Background SVG Pattern */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.1;
         }
 
         /* Option Selector Overlay */
@@ -253,12 +264,19 @@
             border-color: #CBA266;
         }
 
-        .villa-card img {
+        .villa-card-image {
             width: 100%;
             height: 200px;
             object-fit: cover;
             background-color: #222;
             display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .villa-card-image svg {
+            width: 100%;
+            height: 100%;
         }
 
         .villa-info {
@@ -514,6 +532,16 @@
     <main>
         <!-- Hero Video Section with Overlay Selector -->
         <section class="hero-video">
+            <svg class="hero-bg" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+                <!-- Beach waves pattern -->
+                <defs>
+                    <pattern id="waves" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                        <path d="M0 50 Q 25 40, 50 50 T 100 50" stroke="#00778C" stroke-width="2" fill="none"/>
+                    </pattern>
+                </defs>
+                <rect width="1200" height="800" fill="url(#waves)"/>
+            </svg>
+            
             <video autoplay loop muted style="display:none;">
                 <source src="path/to/your/luxury-villa-video.mp4" type="video/mp4">
                 Your browser does not support the video tag.
@@ -591,9 +619,31 @@
             <div class="container">
                 <h2>Our Villas</h2>
                 <div class="villa-grid">
-                    <!-- Villa Card 1 -->
+                    <!-- Villa Card 1 - Beachfront -->
                     <article class="villa-card">
-                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #CBA266 0%, #00778C 100%);"></div>
+                        <div class="villa-card-image">
+                            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Sky -->
+                                <rect width="400" height="180" fill="#87CEEB"/>
+                                <!-- Sun -->
+                                <circle cx="80" cy="50" r="40" fill="#FFD700"/>
+                                <!-- Beach -->
+                                <rect y="180" width="400" height="120" fill="#E8D4A2"/>
+                                <!-- Water -->
+                                <rect y="180" width="400" height="80" fill="#00A0C6"/>
+                                <!-- Waves -->
+                                <path d="M 0 180 Q 50 170 100 180 T 200 180 T 300 180 T 400 180" stroke="#0088AA" stroke-width="2" fill="none"/>
+                                <path d="M 0 195 Q 50 185 100 195 T 200 195 T 300 195 T 400 195" stroke="#0088AA" stroke-width="2" fill="none"/>
+                                <!-- Palm trees -->
+                                <line x1="50" y1="180" x2="50" y2="130" stroke="#8B4513" stroke-width="3"/>
+                                <ellipse cx="50" cy="115" rx="20" ry="25" fill="#228B22"/>
+                                <line x1="320" y1="180" x2="320" y2="120" stroke="#8B4513" stroke-width="3"/>
+                                <ellipse cx="320" cy="100" rx="20" ry="25" fill="#228B22"/>
+                                <!-- Villa silhouette -->
+                                <rect x="150" y="130" width="100" height="50" fill="#F5DEB3"/>
+                                <polygon points="150,130 200,90 250,130" fill="#CD853F"/>
+                            </svg>
+                        </div>
                         <div class="villa-info">
                             <h3>Villa Azur</h3>
                             <p>Beachfront</p>
@@ -604,9 +654,26 @@
                         </div>
                     </article>
 
-                    <!-- Villa Card 2 -->
+                    <!-- Villa Card 2 - Hillside -->
                     <article class="villa-card">
-                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #00778C 0%, #CBA266 100%);"></div>
+                        <div class="villa-card-image">
+                            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Sky gradient background -->
+                                <rect width="400" height="300" fill="#1a4d6d"/>
+                                <!-- Mountains -->
+                                <polygon points="0,200 150,80 300,150 400,100 400,300 0,300" fill="#2d5a3d"/>
+                                <!-- Lighter mountain -->
+                                <polygon points="100,200 200,120 320,200 400,180 400,300 100,300" fill="#3a7d4a"/>
+                                <!-- Villa on hillside -->
+                                <rect x="130" y="130" width="80" height="60" fill="#D4A574"/>
+                                <polygon points="130,130 170,100 210,130" fill="#8B6F47"/>
+                                <rect x="145" y="150" width="15" height="20" fill="#4A90E2"/>
+                                <rect x="175" y="150" width="15" height="20" fill="#4A90E2"/>
+                                <!-- Vegetation -->
+                                <circle cx="220" cy="120" r="15" fill="#228B22"/>
+                                <circle cx="100" cy="140" r="12" fill="#228B22"/>
+                            </svg>
+                        </div>
                         <div class="villa-info">
                             <h3>Serenity Hill</h3>
                             <p>Hillside</p>
@@ -617,9 +684,30 @@
                         </div>
                     </article>
 
-                    <!-- Villa Card 3 -->
+                    <!-- Villa Card 3 - Romantic -->
                     <article class="villa-card">
-                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #CBA266 0%, #222 100%);"></div>
+                        <div class="villa-card-image">
+                            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Sunset sky -->
+                                <rect width="400" height="300" fill="#FF6B35"/>
+                                <rect width="400" height="200" fill="#F7931E"/>
+                                <rect width="400" height="100" fill="#FFD6A5"/>
+                                <!-- Large sun -->
+                                <circle cx="200" cy="80" r="50" fill="#FFE66D"/>
+                                <!-- Ocean -->
+                                <rect y="200" width="400" height="100" fill="#004E89"/>
+                                <!-- Waves -->
+                                <path d="M 0 200 Q 50 190 100 200 T 200 200 T 300 200 T 400 200" stroke="#1E90FF" stroke-width="1" fill="none"/>
+                                <path d="M 0 220 Q 50 210 100 220 T 200 220 T 300 220 T 400 220" stroke="#1E90FF" stroke-width="1" fill="none"/>
+                                <!-- Villa -->
+                                <rect x="140" y="140" width="120" height="70" fill="#FFF8DC"/>
+                                <polygon points="140,140 200,100 260,140" fill="#D2691E"/>
+                                <rect x="160" y="160" width="20" height="25" fill="#000080"/>
+                                <rect x="200" y="160" width="20" height="25" fill="#000080"/>
+                                <circle cx="80" cy="120" r="8" fill="#FFB6C1"/>
+                                <circle cx="320" cy="140" r="8" fill="#FFB6C1"/>
+                            </svg>
+                        </div>
                         <div class="villa-info">
                             <h3>Pelican Point</h3>
                             <p>Romantic</p>
@@ -630,9 +718,38 @@
                         </div>
                     </article>
 
-                    <!-- Villa Card 4 -->
+                    <!-- Villa Card 4 - Large Estate -->
                     <article class="villa-card">
-                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #00778C 0%, #111 100%);"></div>
+                        <div class="villa-card-image">
+                            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Sky -->
+                                <rect width="400" height="300" fill="#87CEEB"/>
+                                <!-- Clouds -->
+                                <ellipse cx="100" cy="40" rx="40" ry="20" fill="#FFF"/>
+                                <ellipse cx="300" cy="60" rx="35" ry="18" fill="#FFF"/>
+                                <!-- Garden -->
+                                <rect y="180" width="400" height="120" fill="#90EE90"/>
+                                <!-- Paths -->
+                                <rect x="40" y="190" width="320" height="8" fill="#D3D3D3"/>
+                                <!-- Large Estate -->
+                                <rect x="100" y="100" width="200" height="100" fill="#DEB887"/>
+                                <polygon points="100,100 200,50 300,100" fill="#8B4513"/>
+                                <!-- Multiple windows -->
+                                <rect x="120" y="120" width="20" height="20" fill="#87CEEB"/>
+                                <rect x="160" y="120" width="20" height="20" fill="#87CEEB"/>
+                                <rect x="200" y="120" width="20" height="20" fill="#87CEEB"/>
+                                <rect x="240" y="120" width="20" height="20" fill="#87CEEB"/>
+                                <rect x="120" y="160" width="20" height="20" fill="#87CEEB"/>
+                                <rect x="160" y="160" width="20" height="20" fill="#87CEEB"/>
+                                <rect x="200" y="160" width="20" height="20" fill="#87CEEB"/>
+                                <rect x="240" y="160" width="20" height="20" fill="#87CEEB"/>
+                                <!-- Pool -->
+                                <ellipse cx="300" cy="200" rx="40" ry="30" fill="#00A0C6"/>
+                                <!-- Trees -->
+                                <circle cx="50" cy="160" r="20" fill="#228B22"/>
+                                <circle cx="350" cy="170" r="20" fill="#228B22"/>
+                            </svg>
+                        </div>
                         <div class="villa-info">
                             <h3>Oceanus Estate</h3>
                             <p>Large Group</p>
@@ -675,6 +792,19 @@
 
                 <!-- Column 2: Map -->
                 <div class="map-section">
+                    <svg style="width:100%; height:100%; position:absolute; top:0; left:0;" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Water/Ocean -->
+                        <rect width="400" height="300" fill="#E0F2F7"/>
+                        <!-- Islands -->
+                        <ellipse cx="100" cy="100" rx="40" ry="35" fill="#90EE90"/>
+                        <ellipse cx="280" cy="150" rx="50" ry="45" fill="#228B22"/>
+                        <ellipse cx="350" cy="80" rx="30" ry="25" fill="#90EE90"/>
+                        <!-- Sint Maarten marker -->
+                        <circle cx="280" cy="150" r="8" fill="#FF6B6B"/>
+                        <!-- Grid lines (latitude/longitude) -->
+                        <line x1="0" y1="150" x2="400" y2="150" stroke="#CCC" stroke-width="1" opacity="0.5"/>
+                        <line x1="200" y1="0" x2="200" y2="300" stroke="#CCC" stroke-width="1" opacity="0.5"/>
+                    </svg>
                     <div class="map-overlay">
                         <h3>Sint Maarten</h3>
                         <p>Caribbean Paradise</p>
